@@ -13,10 +13,12 @@ public interface EmployeeDao {
 
 	public void deleteEmployeeById(int id);
 
-	public Employee getEmployeeById(int id);
+	public Employee getEmployeeById(int id)throws SQLException ;
+	
+	public Employee getEmployeeByName(String name)throws SQLException ;
 
-	public void printAllEmployee();
+	public void printAllEmployee() throws SQLException ;
 
-	public List<Employee> getAllEmployee();
+	public List<Employee> getAllEmployee()throws SQLException ;
 
 }
