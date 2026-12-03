@@ -2,6 +2,7 @@ package com.learning.dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -11,7 +12,7 @@ import com.learning.entity.Employee;
 
 public class EmployeeDaoImpl implements EmployeeDao {
 
-	public static final String INSERT_QUERY = "INSERT INTO EMPLOYEE (ID, NAME, GENDER, SALARY) VALUES (%d,'%s','%s',%d)";
+	public static final String INSERT_QUERY = "INSERT INTO EMPLOYEE (ID, NAME, GENDER, SALARY) VALUES (?,?,?,?)";
 	public static final String UPDATE_QUERY = "UPDATE EMPLOYEE SET NAME = '%s' , SALARY = %d WHERE ID = %d";
 	public static final String DELETE_QUERY = "DELETE FROM EMPLOYEE WHERE ID = %d";
 
@@ -31,13 +32,15 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	@Override
 	public void saveEmployee(Employee employee) {
 
-		try (Statement statement = connection.createStatement()) {
-
-			statement.executeUpdate(String.format(INSERT_QUERY, employee.getId(), employee.getName(),
-					employee.getGender(), employee.getSalary()));
-
-			System.err.println(String.format(INSERT_QUERY, employee.getId(), employee.getName(), employee.getGender(),
-					employee.getSalary()));
+		try (PreparedStatement ps =   connection.prepareStatement(INSERT_QUERY);) {
+			
+			
+			ps.setInt(1, employee.getId());
+			ps.setString(2, employee.getName());
+			ps.setString(3, employee.getGender());
+			ps.setInt(4, employee.getSalary());
+			
+			ps.executeUpdate();
 
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -111,14 +114,14 @@ public class EmployeeDaoImpl implements EmployeeDao {
 
 	@Override
 	public void printEmployeeByName(String name) throws SQLException {
-		Statement statement = connection.createStatement();
 
-		ResultSet resultSet = statement.executeQuery("SELECT * FROM EMPLOYEE WHERE NAME = '" + name + "'");
-//		"SELECT * FROM EMPLOYEE WHERE NAME = 'jchfg' or '1 = 1'
-		
-		
-		System.err.println("SELECT * FROM EMPLOYEE WHERE NAME = '" + name + "'");
-		
+		PreparedStatement ps = connection.prepareStatement("SELECT * FROM EMPLOYEE WHERE NAME = ?");
+		System.err.println("SELECT * FROM EMPLOYEE WHERE NAME = ?");
+
+		ps.setString(1, name);
+
+		ResultSet resultSet = ps.executeQuery();
+
 		while (resultSet.next()) {
 
 			System.out.println("Id = " + resultSet.getInt(1) + "\t Name = " + resultSet.getString(2) + "\t Gender = "
