@@ -19,8 +19,10 @@ public class Main {
 //		edao.deleteEmployeeById(13);
 //		edao.printAllEmployee();
 
-		System.err.println(edao.getEmployeeById(10));
-		
+//		System.err.println(edao.getEmployeeById(10));
+
+		//		SQL INJECTION
+		edao.printEmployeeByName("jchfg' or '1=1");
 		
 		System.out.println("Congrats............");
 		

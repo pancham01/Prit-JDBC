@@ -110,9 +110,22 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	}
 
 	@Override
-	public Employee getEmployeeByName(String name) {
-		// TODO Auto-generated method stub
-		return null;
+	public void printEmployeeByName(String name) throws SQLException {
+		Statement statement = connection.createStatement();
+
+		ResultSet resultSet = statement.executeQuery("SELECT * FROM EMPLOYEE WHERE NAME = '" + name + "'");
+//		"SELECT * FROM EMPLOYEE WHERE NAME = 'jchfg' or '1 = 1'
+		
+		
+		System.err.println("SELECT * FROM EMPLOYEE WHERE NAME = '" + name + "'");
+		
+		while (resultSet.next()) {
+
+			System.out.println("Id = " + resultSet.getInt(1) + "\t Name = " + resultSet.getString(2) + "\t Gender = "
+					+ resultSet.getString(3) + "\t Salary = " + resultSet.getInt(4));
+
+		}
+
 	}
 
 }

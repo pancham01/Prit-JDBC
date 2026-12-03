@@ -15,7 +15,7 @@ public interface EmployeeDao {
 
 	public Employee getEmployeeById(int id)throws SQLException ;
 	
-	public Employee getEmployeeByName(String name)throws SQLException ;
+	public void printEmployeeByName(String name)throws SQLException ;
 
 	public void printAllEmployee() throws SQLException ;
 
