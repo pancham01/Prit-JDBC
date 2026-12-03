@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.learning.entity.Employee;
@@ -32,14 +33,13 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	@Override
 	public void saveEmployee(Employee employee) {
 
-		try (PreparedStatement ps =   connection.prepareStatement(INSERT_QUERY);) {
-			
-			
+		try (PreparedStatement ps = connection.prepareStatement(INSERT_QUERY);) {
+
 			ps.setInt(1, employee.getId());
 			ps.setString(2, employee.getName());
 			ps.setString(3, employee.getGender());
 			ps.setInt(4, employee.getSalary());
-			
+
 			ps.executeUpdate();
 
 		} catch (SQLException e) {
@@ -107,9 +107,28 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	}
 
 	@Override
-	public List<Employee> getAllEmployee() {
-		// TODO Auto-generated method stub
-		return null;
+	public List<Employee> getAllEmployee() throws SQLException {
+
+		Statement statement = connection.createStatement();
+
+		ResultSet resultSet = statement.executeQuery("SELECT * FROM EMPLOYEE");
+		System.err.println("SELECT * FROM EMPLOYEE");
+
+		List<Employee> emps = new ArrayList<>();
+
+		while (resultSet.next()) {
+
+			Employee e = new Employee();
+
+			e.setId(resultSet.getInt(1));
+			e.setName(resultSet.getString(2));
+			e.setGender(resultSet.getString(3));
+			e.setSalary(resultSet.getInt(4));
+
+			emps.add(e);
+		}
+
+		return emps;
 	}
 
 	@Override

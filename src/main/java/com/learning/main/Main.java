@@ -14,15 +14,17 @@ public class Main {
 
 		EmployeeDao edao = new EmployeeDaoImpl();
 		
-		edao.saveEmployee(e);
+//		edao.saveEmployee(e);
 //		edao.updateEmployee(e);
 //		edao.deleteEmployeeById(13);
-		edao.printAllEmployee();
+//		edao.printAllEmployee();
 
 //		System.err.println(edao.getEmployeeById(10));
 
 		//		SQL INJECTION
 //		edao.printEmployeeByName("jchfg' or '1=1");
+		
+		System.out.println(edao.getAllEmployee());
 		
 		System.out.println("Congrats............");
 		
